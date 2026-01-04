@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perawatan Tubuh - LUMINOUS SKIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES (Consistent with previous theme) --- */
+        :root {
+            --primary-dark: #1e2a24; 
+            --primary-cream: #faf8f5; 
+            --accent-gold: #d4b185; 
+            --text-dark: #2c2c2c;
+            --border-color: #e8e2d9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--primary-cream);
+            color: var(--text-dark);
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+        /* --- HEADER --- */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background-color: rgba(250, 248, 245, 0.98);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary-dark);
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* --- HERO MINI --- */
+        .category-hero {
+            height: 40vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .category-hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 400; }
+        .category-hero p { letter-spacing: 3px; text-transform: uppercase; font-size: 0.8rem; margin-top: 10px; }
+
+        /* --- MAIN LAYOUT --- */
+        .container {
+            display: flex;
+            padding: 60px 50px;
+            gap: 50px;
+        }
+
+        /* Sidebar */
+        .sidebar { width: 240px; flex-shrink: 0; }
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            display: block;
+            border-bottom: 1px solid var(--accent-gold);
+            padding-bottom: 10px;
+        }
+        .filter-list { list-style: none; margin-bottom: 40px; }
+        .filter-list li { margin-bottom: 15px; font-size: 0.9rem; color: #666; cursor: pointer; transition: 0.3s; }
+        .filter-list li:hover { color: var(--accent-gold); transform: translateX(5px); }
+
+        /* Product Grid */
+        .product-grid {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px 30px;
+        }
+
+        .product-card { background: white; transition: 0.3s; }
+        .image-wrapper {
+            position: relative;
+            height: 380px;
+            overflow: hidden;
+            background-color: #fcfcfc;
+        }
+        .product-image { width: 100%; height: 100%; object-fit: cover; transition: 0.7s; }
+        .product-card:hover .product-image { transform: scale(1.08); }
+
+        .quick-add {
+            position: absolute; bottom: 0; width: 100%;
+            background: rgba(30, 42, 36, 0.9); color: white;
+            text-align: center; padding: 15px 0; font-size: 0.75rem;
+            text-transform: uppercase; letter-spacing: 1px;
+            opacity: 0; transition: 0.3s;
+        }
+        .product-card:hover .quick-add { opacity: 1; }
+
+        .product-info { padding: 20px; text-align: center; }
+        .p-brand { font-size: 0.65rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; font-weight: 700; }
+        .p-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 10px; color: var(--primary-dark); }
+        .p-price { font-size: 0.9rem; color: #555; }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--primary-cream);
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .container { flex-direction: column; padding: 20px; }
+            .sidebar { width: 100%; }
+            .category-hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html" class="logo-text">Luminous Skin</a></div>
+        <nav>
+            <ul class="nav-links">
+                <ul class="nav-links">
+                <li><a href="koleksibaru.html">Koleksi Baru</a></li>
+                <li><a href="wajah.html">Wajah</a></li>
+                <li><a href="tubuh.html" style="font-weight: 600;">Tubuh</a></li>
+                <li><a href="konsultasi.html">Konsultasi</a></li>
+            </ul>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <section class="category-hero">
+        <p>The Body Ritual</p>
+        <h1>Sensasi Spa di Rumah</h1>
+    </section>
+
+    <div class="container">
+        <aside class="sidebar">
+            <span class="sidebar-title">Kategori Tubuh</span>
+            <ul class="filter-list">
+                <li>Semua Produk Tubuh</li>
+                <li>Sabun Mandi Eksfoliasi</li>
+                <li>Body Butter & Lotion</li>
+                <li>Minyak Tubuh Ritual</li>
+                <li>Perawatan Tangan & Kaki</li>
+            </ul>
+
+            <span class="sidebar-title">Aroma</span>
+            <ul class="filter-list">
+                <li>Sandalwood & Musk</li>
+                <li>Lavender Dreams</li>
+                <li>Citrus Refresh</li>
+                <li>Unscented (Murni)</li>
+            </ul>
+        </aside>
+
+        <main class="product-grid">
+            
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="Velvet Body Butter.jpg" class="product-image">
+                    <div class="quick-add">Tambah ke Tas</div>
+                </div>
+                <div class="product-info">
+                    <div class="p-brand">Botanical Ritual</div>
+                    <div class="p-name">Velvet Body Butter</div>
+                    <div class="p-price">IDR 850.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="Oceanic Minerals Sea Salt Body Scrub.jpg" class="product-image">
+                    <div class="quick-add">Tambah ke Tas</div>
+                </div>
+                <div class="product-info">
+                    <div class="p-brand">Oceanic Minerals</div>
+                    <div class="p-name">Sea Salt Body Scrub</div>
+                    <div class="p-price">IDR 620.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1615396899839-c99c121888b0?q=80&w=1000&auto=format&fit=crop" class="product-image">
+                    <div class="quick-add">Tambah ke Tas</div>
+                </div>
+                <div class="product-info">
+                    <div class="p-brand">Aromatic Series</div>
+                    <div class="p-name">Sandalwood Bath Oil</div>
+                    <div class="p-price">IDR 1.100.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="Luxury Care.avif" class="product-image">
+                    <div class="quick-add">Tambah ke Tas</div>
+                </div>
+                <div class="product-info">
+                    <div class="p-brand">Luxury Care</div>
+                    <div class="p-name">Repairing Hand Cream</div>
+                    <div class="p-price">IDR 450.000</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        <div style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 15px;">LUMINOUS SKIN</div>
+        <p style="font-size: 0.7rem; opacity: 0.7;">&copy; 2026 LUMINOUS SKIN CARE GROUP. PURE LUXURY IN EVERY DROP.</p>
+    </footer>
+
+</body>
+</html>

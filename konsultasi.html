@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Concierge - Konsultasi Pribadi | LUMINOUS SKIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-dark: #1e2a24; 
+            --primary-cream: #faf8f5; 
+            --accent-gold: #d4b185; 
+            --text-dark: #2c2c2c;
+            --soft-sage: #e9ece6;
+            --border-color: #e8e2d9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Lato', sans-serif; background-color: var(--primary-cream); color: var(--text-dark); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- HEADER (DISESUAIKAN DENGAN HALAMAN LAIN) --- */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: var(--accent-gold);
+            text-align: center;
+            padding: 8px 0;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(250, 248, 245, 0.98);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+        
+        /* Highlight link aktif jika diperlukan */
+        .nav-links a.active { font-weight: bold; }
+        .nav-links a.active::after {
+            content: ''; position: absolute; width: 100%; height: 1px; 
+            bottom: -5px; left: 0; background-color: var(--accent-gold);
+        }
+
+        .nav-icons { display: flex; gap: 25px; font-size: 1.1rem; color: var(--primary-dark); }
+
+        /* --- HERO SECTION --- */
+        .consult-hero {
+            display: flex;
+            min-height: 60vh;
+            background-color: var(--soft-sage);
+            align-items: center;
+        }
+        .hero-img { width: 50%; height: 60vh; object-fit: cover; }
+        .hero-text { width: 50%; padding: 0 80px; }
+        .hero-text h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 20px; line-height: 1.1; }
+        .hero-text p { font-size: 1.1rem; color: #555; margin-bottom: 30px; }
+
+        /* --- STEPS SECTION --- */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 80px 50px;
+            text-align: center;
+        }
+        .step-item i { font-size: 2rem; color: var(--accent-gold); margin-bottom: 20px; }
+        .step-item h3 { font-family: 'Playfair Display', serif; margin-bottom: 10px; }
+        .step-item p { font-size: 0.9rem; color: #666; }
+
+        /* --- CONSULTATION FORM --- */
+        .form-section {
+            max-width: 800px;
+            margin: 0 auto 100px;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+        }
+        .form-title { text-align: center; margin-bottom: 40px; }
+        .form-title h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-width { grid-column: span 2; }
+
+        .input-group { margin-bottom: 25px; }
+        label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-bottom: 8px; }
+        input, select, textarea {
+            width: 100%; padding: 15px; border: 1px solid #ddd; font-family: inherit; font-size: 0.9rem; border-radius: 0;
+        }
+        input:focus { outline: 1px solid var(--accent-gold); border-color: var(--accent-gold); }
+
+        .btn-submit {
+            width: 100%; background: var(--primary-dark); color: white; border: none;
+            padding: 20px; text-transform: uppercase; letter-spacing: 3px;
+            font-size: 0.9rem; cursor: pointer; transition: 0.4s; margin-top: 20px;
+        }
+        .btn-submit:hover { background: var(--accent-gold); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--primary-dark);
+            color: var(--primary-cream);
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            header { padding: 20px; }
+            .nav-links { display: none; } /* Sembunyikan nav di mobile untuk kesederhanaan seperti file asli */
+            .consult-hero { flex-direction: column; }
+            .hero-img, .hero-text { width: 100%; padding: 40px 20px; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .steps-container { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .form-section { padding: 30px 20px; margin: 0 15px 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Konsultasi Kulit Gratis Bersama Dermatologis Kami</div>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" class="logo-text">Luminous Skin</a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="koleksibaru.html">Koleksi Baru</a></li>
+                <li><a href="wajah.html">Wajah</a></li>
+                <li><a href="tubuh.html">Tubuh</a></li>
+                <li><a href="konsultasi.html" class="active">Konsultasi</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <section class="consult-hero">
+        <img src="konsultasi.jpg" class="hero-img" alt="Skin Expert">
+        <div class="hero-text">
+            <p style="text-transform: uppercase; letter-spacing: 2px; color: var(--accent-gold); font-weight: bold;">Layanan Concierge</p>
+            <h1>Konsultasi Ahli Untuk Kulit Anda</h1>
+            <p>Bicarakan impian kulit sehat Anda dengan pakar kami. Kami akan merancang rutinitas yang dipersonalisasi khusus untuk Anda.</p>
+        </div>
+    </section>
+
+    <section class="steps-container">
+        <div class="step-item">
+            <i class="fas fa-clipboard-list"></i>
+            <h3>Isi Profil Kulit</h3>
+            <p>Beritahu kami masalah kulit Anda dan produk yang sedang digunakan.</p>
+        </div>
+        <div class="step-item">
+            <i class="fas fa-user-md"></i>
+            <h3>Analisis Pakar</h3>
+            <p>Tim ahli kami akan meninjau profil Anda dan memilih formulasi tepat.</p>
+        </div>
+        <div class="step-item">
+            <i class="fas fa-sparkles"></i>
+            <h3>Ritual Pribadi</h3>
+            <p>Terima rekomendasi produk dan panduan ritual pagi & malam.</p>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="form-title">
+            <h2>Mulai Perjalanan Anda</h2>
+            <p>Lengkapi formulir di bawah ini</p>
+        </div>
+
+        <form>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama">
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="email@domain.com">
+                </div>
+                <div class="input-group">
+                    <label>Usia</label>
+                    <select>
+                        <option>20 - 30 Tahun</option>
+                        <option>31 - 45 Tahun</option>
+                        <option>Di atas 45</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Jenis Kulit</label>
+                    <select>
+                        <option>Kering</option>
+                        <option>Berminyak</option>
+                        <option>Kombinasi</option>
+                        <option>Sensitif</option>
+                    </select>
+                </div>
+                <div class="input-group full-width">
+                    <label>Masalah Utama Kulit</label>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 10px;">
+                        <label style="text-transform: none; font-weight: normal;"><input type="checkbox" style="width: auto; margin-right: 5px;"> Jerawat</label>
+                        <label style="text-transform: none; font-weight: normal;"><input type="checkbox" style="width: auto; margin-right: 5px;"> Kusam</label>
+                        <label style="text-transform: none; font-weight: normal;"><input type="checkbox" style="width: auto; margin-right: 5px;"> Garis Halus</label>
+                    </div>
+                </div>
+                <div class="input-group full-width">
+                    <label>Riwayat Alergi</label>
+                    <textarea rows="3" placeholder="Sebutkan jika ada..."></textarea>
+                </div>
+            </div>
+            <button type="button" class="btn-submit">Kirim Permintaan Konsultasi</button>
+        </form>
+    </section>
+
+    <footer>
+        <div style="margin-bottom: 20px; font-family: 'Playfair Display', serif; font-size: 1.5rem;">LUMINOUS SKIN</div>
+        <p>&copy; 2026 THE LUMINOUS GROUP. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

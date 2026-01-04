@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perawatan Wajah - LUMINOUS SKIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- SKNCARE THEME VARIABLES --- */
+        :root {
+            --primary-dark: #1e2a24; 
+            --primary-cream: #faf8f5; 
+            --accent-gold: #d4b185; 
+            --text-dark: #2c2c2c;
+            --soft-gray: #f4f4f4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--primary-cream);
+            color: var(--text-dark);
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+        /* --- HEADER --- */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background-color: rgba(250, 248, 245, 0.98);
+            border-bottom: 1px solid #e8e2d9;
+            padding: 20px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary-dark);
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* --- CATEGORY HEADER --- */
+        .page-header {
+            padding: 60px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-left h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .header-right { font-size: 0.85rem; color: #777; letter-spacing: 1px; }
+
+        /* --- PRODUCT GRID LAYOUT --- */
+        .main-content {
+            display: flex;
+            padding: 50px;
+            gap: 40px;
+        }
+
+        /* Filter Sidebar */
+        .sidebar { width: 220px; flex-shrink: 0; }
+        .filter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--accent-gold);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .filter-list { list-style: none; margin-bottom: 30px; }
+        .filter-list li { margin-bottom: 12px; font-size: 0.9rem; cursor: pointer; color: #666; transition: 0.3s; }
+        .filter-list li:hover { color: var(--accent-gold); padding-left: 5px; }
+
+        /* Grid */
+        .product-grid {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card { background: white; transition: 0.4s; }
+        .image-wrapper {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            background-color: #f9f9f9;
+        }
+        .product-image { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .product-card:hover .product-image { transform: scale(1.05); }
+
+        .hover-btn {
+            position: absolute; bottom: -50px; left: 0; width: 100%;
+            background: var(--primary-dark); color: white;
+            text-align: center; padding: 15px 0; font-size: 0.8rem;
+            text-transform: uppercase; letter-spacing: 2px;
+            transition: 0.3s; opacity: 0;
+        }
+        .product-card:hover .hover-btn { bottom: 0; opacity: 1; }
+
+        .product-details { padding: 20px; text-align: center; }
+        .p-brand { font-size: 0.7rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+        .p-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 10px; }
+        .p-price { font-size: 0.9rem; font-weight: 400; color: #333; }
+
+        /* Editorial Banner */
+        .editorial-banner {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 100px 50px;
+            display: flex;
+            align-items: center;
+            margin-top: 50px;
+        }
+        .banner-img { width: 40%; height: 500px; object-fit: cover; }
+        .banner-text { width: 60%; padding-left: 80px; }
+        .banner-text h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px; }
+        .banner-text p { font-size: 1rem; line-height: 1.8; color: #ccc; max-width: 500px; margin-bottom: 30px; }
+
+        footer {
+            background: white; border-top: 1px solid #eee;
+            padding: 40px; text-align: center; font-size: 0.8rem; letter-spacing: 1px;
+        }
+
+        @media (max-width: 1024px) {
+            .editorial-banner { flex-direction: column; text-align: center; }
+            .banner-img, .banner-text { width: 100%; padding: 0; }
+            .banner-text { margin-top: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html" class="logo-text">Luminous Skin</a></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="koleksibaru.html">Koleksi Baru</a></li>
+                <li><a href="wajah.html" style="font-weight: 600;">Wajah</a></li>
+                <li><a href="tubuh.html">Tubuh</a></li>
+                <li><a href="konsultasi.html">Konsultasi</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="header-left">
+            <h1>Perawatan Wajah</h1>
+            <p>Sains dan Alam bersatu untuk cahaya kulit yang sempurna.</p>
+        </div>
+        <div class="header-right">
+            12 PRODUK DITEMUKAN
+        </div>
+    </section>
+
+    <div class="main-content">
+        <aside class="sidebar">
+            <span class="filter-title">Kategori</span>
+            <ul class="filter-list">
+                <li>Semua Produk</li>
+                <li>Pembersih Wajah</li>
+                <li>Toner & Essence</li>
+                <li>Serum & Perawatan</li>
+                <li>Pelembap & Krim</li>
+                <li>Tabir Surya</li>
+            </ul>
+
+            <span class="filter-title">Masalah Kulit</span>
+            <ul class="filter-list">
+                <li>Anti-Aging</li>
+                <li>Pencerah</li>
+                <li>Jerawat & Pori</li>
+                <li>Hidrasi</li>
+            </ul>
+        </aside>
+
+        <main class="product-grid">
+            
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1000&auto=format&fit=crop" class="product-image" alt="Moisturizer">
+                    <div class="hover-btn">Tambah ke Keranjang</div>
+                </div>
+                <div class="product-details">
+                    <div class="p-brand">The Essence</div>
+                    <div class="p-name">Revitalizing Face Cream</div>
+                    <div class="p-price">IDR 1.450.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1000&auto=format&fit=crop" class="product-image" alt="Serum">
+                    <div class="hover-btn">Tambah ke Keranjang</div>
+                </div>
+                <div class="product-details">
+                    <div class="p-brand">Advanced Bio</div>
+                    <div class="p-name">Radiance Night Elixir</div>
+                    <div class="p-price">IDR 2.100.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=1000&auto=format&fit=crop" class="product-image" alt="Cleanser">
+                    <div class="hover-btn">Tambah ke Keranjang</div>
+                </div>
+                <div class="product-details">
+                    <div class="p-brand">Pure Botanicals</div>
+                    <div class="p-name">pH Balancing Cleanser</div>
+                    <div class="p-price">IDR 750.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=1000&auto=format&fit=crop" class="product-image" alt="Oil">
+                    <div class="hover-btn">Tambah ke Keranjang</div>
+                </div>
+                <div class="product-details">
+                    <div class="p-brand">Clinical Series</div>
+                    <div class="p-name">Bakuchiol Infusion Oil</div>
+                    <div class="p-price">IDR 1.250.000</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <section class="editorial-banner">
+        <img src="https://images.unsplash.com/photo-1590439474864-3da300fc700d?q=80&w=1000&auto=format&fit=crop" class="banner-img" alt="Face Ritual">
+        <div class="banner-text">
+            <h2>The Art of Glow</h2>
+            <p>Temukan ritual perawatan yang dirancang khusus untuk anatomi wajah Anda. Setiap tetes mengandung nutrisi murni untuk transformasi kulit yang nyata.</p>
+            <a href="#" style="border-bottom: 1px solid var(--accent-gold); padding-bottom: 5px; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">Pelajari Ritual Kami</a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 LUMINOUS SKIN CARE. Seluruh Hak Cipta Dilindungi.
+    </footer>
+
+</body>
+</html>
